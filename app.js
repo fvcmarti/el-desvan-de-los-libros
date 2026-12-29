@@ -1,64 +1,27 @@
-/* El catálogo se puede ampliar añadiendo fichas al array LIBROS. */
-const LIBROS = [];
-
-const campoBusqueda = document.getElementById("q");
-const lista = document.getElementById("lista");
-const detalle = document.getElementById("detalle");
-const temas = document.getElementById("temas");
-
-function normalizar(valor) {
-  return String(valor ?? "")
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .toLocaleLowerCase("es");
-}
-
-function mostrarLibros() {
-  const consulta = normalizar(campoBusqueda.value.trim());
-  const resultados = LIBROS.filter((libro) =>
-    normalizar([libro.titulo, libro.autor, libro.tema].join(" ")).includes(consulta)
-  );
-
+const FICHAS=[
+{id:"m1",titulo:"Así se verá una ficha",autor:"Autor del libro",anio:"Año",tema:"Ensayo",nota:"Un párrafo corto: por qué merece volver a leerse, sin contar el final."},
+{id:"m2",titulo:"Segunda ficha de muestra",autor:"Otro autor",anio:"Año",tema:"Montaña",nota:"La guía pública irá creciendo cuando vuelques los libros comentados."},
+{id:"m3",titulo:"Tercera ficha de muestra",autor:"Otro autor",anio:"Año",tema:"Historia",nota:"Cada ficha tendrá título, autor, año, tema y un comentario."}
+];
+const TEMAS=["Todos","Ensayo","Montaña","Historia"];
+let tema="Todos", abierta="m1";
+const q=document.getElementById("q"), temas=document.getElementById("temas"), lista=document.getElementById("lista"), detalle=document.getElementById("detalle");
+function pintar(){
+  temas.replaceChildren();
+  TEMAS.forEach(t=>{const b=document.createElement("button"); b.type="button"; b.className="chip"+(t===tema?" on":""); b.textContent=t; b.onclick=()=>{tema=t;pintar();}; temas.appendChild(b);});
+  const n=q.value.trim().toLowerCase();
+  const items=FICHAS.filter(f=>(tema==="Todos"||f.tema===tema)&&(!n||(f.titulo+" "+f.autor).toLowerCase().includes(n)));
+  if(!items.some(f=>f.id===abierta)) abierta=items[0]&&items[0].id;
   lista.replaceChildren();
-
-  if (resultados.length === 0) {
-    const mensaje = document.createElement("p");
-    mensaje.className = "vacio";
-    mensaje.textContent = LIBROS.length
-      ? "No hay fichas que coincidan con la búsqueda."
-      : "Las fichas aparecerán aquí cuando se añadan al catálogo.";
-    lista.append(mensaje);
-    detalle.replaceChildren();
-    const bienvenida = document.createElement("p");
-    bienvenida.className = "vacio";
-    bienvenida.textContent = "Cada libro tendrá su espacio: una ficha, unas notas y una puerta abierta a la lectura.";
-    detalle.append(bienvenida);
-    return;
-  }
-
-  resultados.forEach((libro) => {
-    const elemento = document.createElement("li");
-    const boton = document.createElement("button");
-    boton.type = "button";
-    boton.textContent = libro.titulo;
-    boton.addEventListener("click", () => mostrarDetalle(libro));
-    elemento.append(boton);
-    lista.append(elemento);
-  });
-
-  mostrarDetalle(resultados[0]);
-}
-
-function mostrarDetalle(libro) {
+  if(!items.length){detalle.replaceChildren(); return;}
+  items.forEach(f=>{const li=document.createElement("li"); const b=document.createElement("button"); b.type="button"; b.className="item"+(f.id===abierta?" on":""); const st=document.createElement("strong"); st.textContent=f.titulo; const sp=document.createElement("span"); sp.textContent=f.autor+" · "+f.tema; b.append(st,sp); b.onclick=()=>{abierta=f.id;pintar();}; li.appendChild(b); lista.appendChild(li);});
+  const f=items.find(x=>x.id===abierta);
   detalle.replaceChildren();
-  const titulo = document.createElement("h3");
-  titulo.textContent = libro.titulo;
-  const autor = document.createElement("p");
-  autor.textContent = libro.autor ? "Por " + libro.autor : "";
-  const comentario = document.createElement("p");
-  comentario.textContent = libro.comentario || "";
-  detalle.append(titulo, autor, comentario);
+  const et=document.createElement("p"); et.className="etiqueta"; et.textContent="Modelo de ficha";
+  const h=document.createElement("h3"); h.textContent=f.titulo;
+  const meta=document.createElement("p"); meta.className="meta"; meta.textContent=f.autor+" · "+f.anio+" · "+f.tema;
+  const nota=document.createElement("p"); nota.className="nota"; nota.textContent=f.nota;
+  const pie=document.createElement("p"); pie.className="pie"; pie.textContent="Los libros comentados sustituirán estas muestras.";
+  detalle.append(et,h,meta,nota,pie);
 }
-
-campoBusqueda.addEventListener("input", mostrarLibros);
-mostrarLibros();
+q.oninput=pintar; pintar();
