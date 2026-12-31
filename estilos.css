@@ -1,16 +1,74 @@
-:root{--paper:#f4efe4;--ink:#1c1712;--attic:#24382d;--brass:#8a6a3b;--fade:#6d6458;--line:#d9d0c0}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:"Source Sans 3",sans-serif;line-height:1.55}button,input{font:inherit}button{cursor:pointer}
-.ancho{max-width:64rem;margin:0 auto;padding:0 1.25rem}.barra{background:var(--attic);color:var(--paper)}.barra-int{display:flex;justify-content:space-between;align-items:center;padding:1rem 0}
-.marca{margin:0;font-family:Fraunces,Georgia,serif}.guia{margin:0;opacity:.8}.sobre{color:var(--brass);font-weight:600}
-h1{font-family:Fraunces,Georgia,serif;font-weight:500;font-size:clamp(2rem,5vw,3rem);line-height:1.1}h2{font-family:Fraunces,Georgia,serif;font-weight:500}
-.lead{color:var(--fade);max-width:36rem}.fila{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.75rem;align-items:center}
-.busca{border:1px solid var(--line);border-radius:.5rem;min-height:2.75rem;display:flex;padding:0 .75rem}.busca input{border:0;background:transparent;outline:none;width:100%}
-.temas{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}.chip{min-height:2.75rem;border-radius:999px;padding:0 1rem;border:1px solid var(--line);background:transparent;color:var(--ink)}
-.chip.on{background:var(--attic);color:var(--paper);border-color:var(--attic)}
-.rejilla{margin-top:1.5rem;display:grid;gap:1.5rem}@media(min-width:960px){.rejilla{grid-template-columns:1fr 1.1fr}}
+/* Paleta cálida de desván: madera oscura, beige crema y ámbar. */
+:root{
+--paper:#f4ead8;      /* fondo: crema cálido */
+--card:#fbf5e9;       /* tarjetas y buscador */
+--ink:#2e2118;        /* texto: marrón muy oscuro */
+--wood:#5a3b27;       /* madera (cabecera, botones activos) */
+--wood-dark:#3f2a1b;  /* viga oscura */
+--accent:#8a5226;     /* ámbar tostado para detalles */
+--fade:#6b5a4a;       /* texto secundario */
+--line:#dcc9a9;       /* bordes */
+--serif:Georgia,"Times New Roman",serif;
+--sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.6}
+main{flex:1}
+button,input{font:inherit}button{cursor:pointer}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+.ancho{width:100%;max-width:64rem;margin:0 auto;padding:0 1.25rem}
+
+/* Cabecera: tablón de madera con una viga oscura debajo */
+.barra{color:var(--paper);background:
+  repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 2px,transparent 2px 9px),
+  linear-gradient(var(--wood),#4e3322);
+  box-shadow:inset 0 -6px 0 var(--wood-dark),0 2px 0 rgba(63,42,27,.15)}
+.barra-int{display:flex;flex-wrap:wrap;gap:.25rem 1rem;justify-content:space-between;align-items:center;padding:1.1rem 1.25rem 1.4rem}
+.marca{margin:0;font-family:var(--serif);font-size:1.2rem;letter-spacing:.01em}
+.guia{margin:0;opacity:.85}
+
+.sobre{color:var(--accent);font-weight:600;margin-top:2rem}
+h1{font-family:var(--serif);font-weight:500;font-size:clamp(2rem,5vw,3rem);line-height:1.12;margin-top:.25rem}
+h2{font-family:var(--serif);font-weight:500}
+.lead{color:var(--fade);max-width:38rem;font-size:1.1rem}
+
+.saltar{position:absolute;left:-999px;top:0;z-index:10;background:var(--card);color:var(--ink);padding:.6rem 1rem}
+.saltar:focus{left:0}
+.solo-lectores{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+.fila{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.75rem;align-items:center;margin-top:2rem;padding-top:1.25rem;border-top:3px solid var(--line)}
+.fila h2{margin:0}
+.busca{border:1px solid var(--line);border-radius:.5rem;min-height:2.75rem;display:flex;align-items:center;padding:0 .75rem;background:var(--card)}
+.busca:focus-within{outline:3px solid var(--accent);outline-offset:2px}
+.busca input{border:0;background:transparent;outline:none;width:100%;color:var(--ink)}
+.temas{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
+.temas[hidden]{display:none}
+.chip{min-height:2.75rem;border-radius:999px;padding:0 1rem;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.chip:hover{border-color:var(--wood)}
+.chip.on{background:var(--wood);color:var(--paper);border-color:var(--wood)}
+
+.rejilla{margin-top:1.5rem;display:grid;gap:1.5rem}
+@media(min-width:960px){.rejilla{grid-template-columns:1fr 1.1fr;align-items:start}}
 #lista{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.75rem}
-.item{width:100%;text-align:left;border:1px solid var(--line);border-radius:.5rem;background:var(--paper);padding:.75rem 1rem;color:var(--ink)}
-.item strong{display:block;font-family:Fraunces,Georgia,serif;font-weight:500}.item span{color:var(--fade);font-size:.9rem}
-.item.on{background:var(--attic);color:var(--paper);border-color:var(--attic)}.item.on span{color:rgba(244,239,228,.8)}
-article{border:1px solid var(--line);border-radius:.5rem;padding:1.5rem}.etiqueta{color:var(--brass);font-size:.75rem;font-weight:600}
-article h3{font-family:Fraunces,Georgia,serif;font-weight:500;font-size:1.8rem;margin:.4rem 0}.meta,.pie{color:var(--fade)}
+.vacio{color:var(--fade);padding:.75rem 0}
+.item{width:100%;text-align:left;border:1px solid var(--line);border-radius:.5rem;background:var(--card);padding:.75rem 1rem;color:var(--ink)}
+.item:hover{border-color:var(--wood)}
+.item strong{display:block;font-family:var(--serif);font-weight:500}
+.item span{color:var(--fade);font-size:.9rem}
+.item.on{background:var(--wood);color:var(--paper);border-color:var(--wood)}
+.item.on span{color:rgba(244,234,216,.85)}
+
+/* La ficha abierta: como una hoja pegada a una viga */
+article{border:1px solid var(--line);border-left:6px solid var(--wood);border-radius:.5rem;padding:1.5rem;background:var(--card);box-shadow:0 2px 6px rgba(63,42,27,.08)}
+.etiqueta{color:var(--accent);font-size:.75rem;font-weight:600;text-transform:uppercase;letter-spacing:.06em;margin:0}
+article h3{font-family:var(--serif);font-weight:500;font-size:1.8rem;line-height:1.2;margin:.4rem 0}
+.meta,.pie{color:var(--fade)}
+.meta{margin:0 0 1rem}
+.nota{max-width:38rem;font-size:1.05rem}
+.volver{display:none;margin-top:1rem;min-height:2.75rem;padding:0;background:none;border:0;color:var(--wood);text-decoration:underline}
+@media(max-width:959px){.volver{display:inline-block}}
+
+.aviso{border:1px solid var(--line);border-radius:.5rem;padding:1rem;margin-top:1rem;background:var(--card)}
+.pie-sitio{width:calc(100% - 2.5rem);max-width:61.5rem;padding-left:0;padding-right:0;margin-top:3rem;padding-top:1.25rem;padding-bottom:1.5rem;border-top:6px solid var(--wood-dark);color:var(--fade);font-size:.9rem}
+.pie-sitio p{margin:0}

@@ -4,22 +4,33 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>El Desván de los Libros</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500&family=Source+Sans+3:wght@400;600&display=swap">
+<meta name="description" content="Fichas y comentarios de libros que casi no se nombran. Una guía pública para volver a ellos.">
+<!-- MODO PRUEBA: esta línea pide a los buscadores que no indexen la web. BÓRRALA cuando quieras darle publicidad. -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#5a3b27">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:title" content="El Desván de los Libros">
+<meta property="og:description" content="Fichas y comentarios de libros que casi no se nombran.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="estilos.css">
 </head>
 <body>
+<a class="saltar" href="#fichas">Saltar a las fichas</a>
 <header class="barra"><div class="ancho barra-int"><p class="marca">El Desván de los Libros</p><p class="guia">Guía pública</p></div></header>
-<main class="ancho">
+<main class="ancho" id="contenido">
 <p class="sobre">Un sitio para volver a ellos</p>
 <h1>Libros que se quedan en el desván</h1>
-<p class="lead">Fichas y comentarios de obras que casi no se nombran. La biblioteca de casa no se publica aquí.</p>
-<section>
-<div class="fila"><h2>Fichas</h2><label class="busca"><input id="q" type="search" placeholder="Título o autor"></label></div>
-<div class="temas" id="temas"></div>
-<div class="rejilla"><ul id="lista"></ul><article id="detalle"></article></div>
+<p class="lead">Fichas y comentarios de obras que casi no se nombran.</p>
+<section id="fichas" aria-labelledby="titulo-fichas">
+<div class="fila"><h2 id="titulo-fichas">Fichas</h2><label class="busca"><span class="solo-lectores">Buscar por título, autor o tema</span><input id="q" type="search" placeholder="Título o autor" autocomplete="off"></label></div>
+<div class="temas" id="temas" role="group" aria-label="Filtrar por tema"></div>
+<noscript><p class="aviso">Esta guía necesita JavaScript para mostrar las fichas. Actívalo en tu navegador y vuelve a cargar la página.</p></noscript>
+<div class="rejilla"><ul id="lista" aria-label="Lista de fichas"></ul><article id="detalle" aria-live="polite"></article></div>
 </section>
 </main>
+<footer class="ancho pie-sitio"><p>Este sitio no usa cookies ni herramientas de analítica.</p></footer>
+<script src="datos/fichas.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
-<!-- publicación 2026-12-30 -->
