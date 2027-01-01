@@ -13,37 +13,31 @@
     anio    Año de publicación (puede ir vacío: "").
     tema    Una palabra o dos para clasificarlo (Ensayo, Montaña, Historia...).
             Los botones de filtro se crean solos a partir de estos temas.
-    nota    Tu comentario. Para separar párrafos, deja una línea en blanco.
-    muestra Solo en las fichas de ejemplo (true). Bórralo en las reales.
-
-  Las fichas de muestra de abajo se borran cuando haya libros reales.
+    nota    Comentario breve, sin spoilers.
 */
 window.FICHAS = [
   {
-    id: "muestra-1",
-    muestra: true,
-    titulo: "Así se verá una ficha",
-    autor: "Autor del libro",
-    anio: "Año",
-    tema: "Ensayo",
-    nota: "Un párrafo corto: por qué merece volver a leerse, sin contar el final."
+    id: "el-valle-del-terror",
+    titulo: "El valle del terror",
+    autor: "Arthur Conan Doyle",
+    anio: "1915",
+    tema: "Misterio",
+    nota: "Una nueva investigación de Sherlock Holmes que combina el misterio clásico con una trama de secretos, pistas y conexiones inesperadas."
   },
   {
-    id: "muestra-2",
-    muestra: true,
-    titulo: "Segunda ficha de muestra",
-    autor: "Otro autor",
-    anio: "Año",
+    id: "colmillo-blanco",
+    titulo: "Colmillo Blanco",
+    autor: "Jack London",
+    anio: "1906",
+    tema: "Aventura",
+    nota: "Un clásico de la literatura de aventuras que explora la relación entre naturaleza, supervivencia y humanidad a través de la mirada de un animal."
+  },
+  {
+    id: "el-sendero-de-las-nubes",
+    titulo: "El sendero de las nubes",
+    autor: "Sergi Unanue",
+    anio: "2025",
     tema: "Montaña",
-    nota: "La guía pública irá creciendo cuando vuelques los libros comentados."
-  },
-  {
-    id: "muestra-3",
-    muestra: true,
-    titulo: "Tercera ficha de muestra",
-    autor: "Otro autor",
-    anio: "Año",
-    tema: "Historia",
-    nota: "Cada ficha tendrá título, autor, año, tema y un comentario."
+    nota: "Una travesía de 1.700 kilómetros a pie por el Gran Camino del Himalaya. Un viaje de montaña, descubrimiento y encuentro con paisajes y culturas extraordinarias."
   }
 ];
