@@ -25,11 +25,11 @@ a{color:var(--accent)}
   linear-gradient(var(--wood),#4e3322);
   box-shadow:inset 0 -6px 0 var(--wood-dark),0 2px 0 rgba(63,42,27,.15)}
 .barra-int{display:flex;flex-wrap:wrap;gap:.25rem 1rem;justify-content:space-between;align-items:center;padding:1.1rem 1.25rem 1.4rem}
-.marca{margin:0;font-family:var(--serif);font-size:1.2rem;letter-spacing:.01em}
+.marca{margin:0;font-family:var(--serif);font-size:1.7rem;line-height:1.2;letter-spacing:.01em}
 .guia{margin:0;opacity:.85}
 
 .sobre{color:var(--accent);font-weight:600;margin-top:2rem}
-h1{font-family:var(--serif);font-weight:500;font-size:clamp(2rem,5vw,3rem);line-height:1.12;margin-top:.25rem}
+h1{font-family:var(--serif);font-weight:500;font-size:clamp(1.9rem,4.2vw,2.7rem);line-height:1.16;margin-top:.25rem;max-width:58rem}
 h2{font-family:var(--serif);font-weight:500}
 .lead{color:var(--fade);max-width:38rem;font-size:1.1rem}
 
